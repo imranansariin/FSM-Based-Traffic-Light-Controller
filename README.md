@@ -284,6 +284,9 @@ STA script:
 ```text
 FSM_TRAFFIC_CONTROLLER/
 │
+├── .gitignore
+├── README.md
+│
 ├── rtl/
 │   └── traffic_light_controller.v
 │
@@ -294,8 +297,7 @@ FSM_TRAFFIC_CONTROLLER/
 │   ├── run_all_tests.sh
 │   ├── run_sim.sh
 │   ├── test_results.log
-│   ├── traffic_light.vcd
-│   └── traffic_light_test.vvp
+│   └── traffic_light.vcd
 │
 ├── synthesis/
 │   ├── nangate45_synth.ys
@@ -311,12 +313,10 @@ FSM_TRAFFIC_CONTROLLER/
 │   ├── sta_report.txt
 │   └── traffic_light.sdc
 │
-├── docs/
-│   ├── fsm_architecture.md
-│   ├── fsm_state_diagram.md
-│   └── traffic_light_waveform.png
-│
-└── README.md
+└── docs/
+    ├── fsm_architecture.md
+    ├── fsm_state_diagram.md
+    └── traffic_light_waveform.png
 ```
 
 ## 13. How to Run the Project
