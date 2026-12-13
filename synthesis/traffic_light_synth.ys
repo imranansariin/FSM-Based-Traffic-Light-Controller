@@ -1,0 +1,22 @@
+
+# Read the Verilog RTL
+read_verilog rtl/traffic_light_controller.v
+
+# Select the top module
+hierarchy -check -top traffic_light_controller
+
+# Convert processes and optimize
+proc
+opt
+fsm
+opt
+
+# Synthesize the design
+synth -top traffic_light_controller
+
+# Generate statistics
+stat
+
+# Write synthesized netlist
+write_verilog -noattr synthesis/traffic_light_netlist.v
+

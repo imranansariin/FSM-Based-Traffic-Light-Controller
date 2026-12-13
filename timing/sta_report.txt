@@ -1,0 +1,65 @@
+OpenSTA 3.2.0 4a4f878066 Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: reset (input port clocked by clk)
+Endpoint: _77_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   1.00    1.00 v input external delay
+   0.00    1.00 v reset (in)
+   0.01    1.01 ^ _62_/ZN (INV_X1)
+   0.00    1.01 ^ _77_/SN (DFFS_X1)
+           1.01   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+  -0.50    9.50   clock uncertainty
+   0.00    9.50   clock reconvergence pessimism
+           9.50 ^ _77_/CK (DFFS_X1)
+   0.04    9.54   library recovery time
+           9.54   data required time
+---------------------------------------------------------
+           9.54   data required time
+          -1.01   data arrival time
+---------------------------------------------------------
+           8.53   slack (MET)
+
+
+Startpoint: _78_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: EW_R (output port clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _78_/CK (DFFR_X1)
+   0.11    0.11 ^ _78_/Q (DFFR_X1)
+   0.01    0.12 v _63_/ZN (NOR2_X1)
+   0.00    0.12 v EW_R (out)
+           0.12   data arrival time
+
+  10.00   10.00   clock clk (rise edge)
+   0.00   10.00   clock network delay (ideal)
+  -0.50    9.50   clock uncertainty
+   0.00    9.50   clock reconvergence pessimism
+  -1.00    8.50   output external delay
+           8.50   data required time
+---------------------------------------------------------
+           8.50   data required time
+          -0.12   data arrival time
+---------------------------------------------------------
+           8.38   slack (MET)
+
+
+worst slack max 8.38
+tns max 0.00

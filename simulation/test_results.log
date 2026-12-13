@@ -1,0 +1,13 @@
+VCD info: dumpfile simulation/traffic_light.vcd opened for output.
+PASS: NS GREEN duration = 10 cycles
+PASS: NS YELLOW duration = 3 cycles
+PASS: ALL RED 1 duration = 2 cycles
+PASS: EW GREEN duration = 10 cycles
+PASS: EW YELLOW duration = 3 cycles
+PASS: ALL RED 2 duration = 2 cycles
+--------------------------------
+TOTAL CHECKS: 32
+TOTAL ERRORS: 0
+ALL TESTS PASSED
+--------------------------------
+testbench/traffic_light_tb.v:162: $finish called at 306000 (1ps)

@@ -1,0 +1,27 @@
+# Read Nangate45 standard-cell library
+read_liberty -lib ~/tools/OpenSTA/test/nangate45/Nangate45_typ.lib
+
+# Read RTL design
+read_verilog rtl/traffic_light_controller.v
+
+# Check design hierarchy
+hierarchy -check -top traffic_light_controller
+
+# Synthesize RTL into generic gate-level cells
+synth -top traffic_light_controller -noabc
+
+# Map flip-flops to Nangate45 cells
+dfflibmap -liberty ~/tools/OpenSTA/test/nangate45/Nangate45_typ.lib
+
+# Map combinational logic to Nangate45 cells
+abc -liberty ~/tools/OpenSTA/test/nangate45/Nangate45_typ.lib
+
+# Clean and check design
+clean
+check
+
+# Generate technology-mapped netlist
+write_verilog -noattr synthesis/traffic_light_nangate45.v
+
+# Display cell statistics
+stat -liberty ~/tools/OpenSTA/test/nangate45/Nangate45_typ.lib

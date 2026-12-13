@@ -1,0 +1,11 @@
+# macOS files
+.DS_Store
+
+# Compiled simulation executable
+*.vvp
+
+# GTKWave temporary files
+*.fst
+
+# Editor settings
+.vscode/
